@@ -1,0 +1,133 @@
+<odoo>
+    <data>
+        <record id="view_initiative_ideas_bank_tree" model="ir.ui.view">
+            <field name="name">initiative.ideas.bank.tree</field>
+            <field name="model">initiative.ideas.bank</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name"/>
+                    <field name="stage_id"/>
+                    <field name="idea_owner"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_initiative_ideas_bank_form" model="ir.ui.view">
+            <field name="name">initiative.ideas.bank.form</field>
+            <field name="model">initiative.ideas.bank</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <button string="Approve" type="object" name="action_approve" class="btn-primary"
+                                invisible="is_last_stage or (check_group == False) or (approved_stage == 'approved')">
+                            <field name="button_label" readonly="1"/>
+                        </button>
+
+                        <button type="object" name="action_previous_state" class="btn-primary"
+                                invisible="is_last_stage or not has_previous_stage or (check_group == False)">
+                            <field name="button_previous_label" readonly="1"/>
+                        </button>
+
+                        <button string="Modify" type="object" name="modify_idea" class="btn-warning"
+                                invisible="check_group == False or show_the_edit_button == False"/>
+
+                        <button string="Refuse" type="object" name="action_refuse" class="btn-danger"
+                                invisible="is_last_stage or (check_group == False) or (show_the_refuse_button == False)"/>
+
+                        <field name="stage_id" widget="statusbar"/>
+                    </header>
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                            <field name="idea_owner"/>
+                            <field name="show_the_refuse_button"/>
+                            <field name="show_the_edit_button"/>
+                            <field name="has_previous_stage"/>
+                            <field name="has_previous_stage" invisible="1"/>
+                            <field name="approved_stage" invisible="1"/>
+                            <field name="is_last_stage" invisible="1"/>
+                            <field name="check_group" invisible="1"/>
+                        </group>
+                        <notebook>
+                            <page string="Comments History">
+                                <field name="comment_ids">
+                                    <tree editable="bottom">
+                                        <field name="comment"/>
+                                        <field name="date"/>
+                                        <field name="user_id"/>
+                                        <field name="previous_stage"/>
+                                        <field name="new_stage"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Observations History">
+                                <field name="observation_ids">
+                                    <tree editable="bottom">
+                                        <field name="observations"/>
+                                        <field name="date"/>
+                                        <field name="user_id"/>
+                                        <field name="previous_stage"/>
+                                        <field name="new_stage"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" options="{'open_attachments': True}"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_initiative_ideas_bank" model="ir.actions.act_window">
+            <field name="name">Ideas</field>
+            <field name="res_model">initiative.ideas.bank</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+        <record id="view_initiative_ideas_bank_type_tree" model="ir.ui.view">
+            <field name="name">initiative.ideas.bank.type.tree</field>
+            <field name="model">initiative.ideas.bank.type</field>
+            <field name="arch" type="xml">
+                <tree>
+                    <field name="name"/>
+                    <field name="sequence"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_initiative_ideas_bank_type_form" model="ir.ui.view">
+            <field name="name">initiative.ideas.bank.type.form</field>
+            <field name="model">initiative.ideas.bank.type</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="name" required="1"/>
+                            <field name="sequence"/>
+                            <field name="button_state_name" required="stage in ['normal', 'start']"/>
+                            <field name="button_pre_state_name" required="stage == 'normal' or stage == 'approved'"/>
+                            <field name="previous_status_id_domain" invisible="1"/>
+                            <field name="previous_status_id" domain="previous_status_id_domain"
+                                   options="{'no_create': True,'no_open': True}"/>
+                            <field name="phase_permissions" widget="many2many_tags" required="1"/>
+                            <field name="notify_users" widget="many2many_tags"/>
+                            <field name="show_the_edit_button"/>
+                            <field name="show_the_refuse_button"/>
+                            <field name="stage"/>
+                            <field name="mail_template_id"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_initiative_ideas_bank_type" model="ir.actions.act_window">
+            <field name="name">Phases</field>
+            <field name="res_model">initiative.ideas.bank.type</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+    </data>
+</odoo>

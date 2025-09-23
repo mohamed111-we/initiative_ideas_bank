@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="website_menu_initiative_ideas_bank" model="website.menu">
+        <field name="name">Initiative Ideas Bank</field>
+        <field name="url">/my/initiative_ideas_bank</field>
+        <field name="parent_id" ref="website.main_menu"/>
+        <field name="sequence" type="int">10</field>
+    </record>
+
+    <template id="initiative_ideas_bank_form" name="Initiative Ideas Bank Form">
+        <t t-call="website.layout">
+            <div class="container mt-5">
+                <div class="row justify-content-center">
+                    <div class="col-md-8">
+                        <div class="card shadow-sm rounded">
+                            <div class="card-body">
+                                <h2 class="card-title text-center mb-4">Submit Your Idea</h2>
+                                <form action="/my/initiative_ideas_bank" method="post">
+                                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <label for="name">Idea Title</label>
+                                            <input type="text" name="name" id="name" class="form-control mb-3" required="required"/>
+                                        </div>
+                                    </div>
+
+                                    <button type="submit" class="btn btn-primary btn-block w-100">Submit Idea</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="template_thank_you" name="Thank You">
+        <t t-call="website.layout">
+            <div class="container mt-5">
+                <div class="row justify-content-center">
+                    <div class="col-md-8">
+                        <div class="card shadow-sm rounded">
+                            <div class="card-body text-center">
+                                <h1 class="text-success">Thank you for your idea submission!</h1>
+                                <p>Your idea has been successfully submitted. We will review it and get back to you shortly.</p>
+                                <a href="/my/initiative_ideas_bank" class="btn btn-primary mt-3">Submit Another Idea</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+</odoo>

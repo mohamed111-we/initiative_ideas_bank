@@ -1,0 +1,7 @@
+<odoo>
+    <data>
+        <menuitem id="menu_initiative_ideas_bank_root" name="Idea Bank" sequence="10" web_icon="initiative_ideas_bank,static/description/icon.png"/>
+        <menuitem id="menu_initiative_ideas_bank" name="Ideas" parent="menu_initiative_ideas_bank_root" action="action_initiative_ideas_bank"/>
+        <menuitem id="menu_initiative_ideas_bank_type" name="Phases" parent="menu_initiative_ideas_bank_root" action="action_initiative_ideas_bank_type"/>
+    </data>
+</odoo>

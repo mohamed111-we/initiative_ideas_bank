@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_initiative_ideas_bank,access_initiative_ideas_bank,model_initiative_ideas_bank,base.group_user,1,1,1,1
+access_initiative_ideas_bank_type,access_initiative_ideas_bank_type,model_initiative_ideas_bank_type,base.group_user,1,1,1,1
+access_modify_idea_wizard,access_modify_idea_wizard,model_modify_idea_wizard,base.group_user,1,1,1,1
+access_idea_comment_history,access.idea.comment.history,model_idea_comment_history,base.group_user,1,1,1,1
+access_idea_idea_observation_history,access.idea.observation.history,model_idea_observation_history,base.group_user,1,1,1,1
+access_comment_idea_wizard,comment.idea.wizard,model_comment_idea_wizard,base.group_user,1,1,1,1
+access_refuse_reason_wizard,refuse.reason.wizard,model_refuse_reason_wizard,base.group_user,1,1,1,0

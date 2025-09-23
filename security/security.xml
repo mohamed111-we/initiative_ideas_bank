@@ -1,0 +1,51 @@
+<odoo>
+    <data>
+        <!-- إنشاء فئة الوحدة -->
+        <record id="module_category_initiative_ideas_bank" model="ir.module.category">
+            <field name="name">Idea Bank</field>
+            <field name="description">Manage idea submissions and their phases</field>
+        </record>
+
+        <!-- إنشاء مجموعة للمديرين -->
+        <record id="group_idea_manager" model="res.groups">
+            <field name="name">Idea Manager</field>
+            <field name="category_id" ref="module_category_initiative_ideas_bank"/>
+        </record>
+
+        <!-- New Groups from Unit Test -->
+        <record id="group_bank_idea_user" model="res.groups">
+            <field name="name">Idea User</field>
+            <field name="category_id" ref="module_category_initiative_ideas_bank"/>
+        </record>
+
+        <!-- Bank Manager Group -->
+        <record id="group_bank_idea_bank_manager" model="res.groups">
+            <field name="name">Idea Bank Manager</field>
+            <field name="category_id" ref="module_category_initiative_ideas_bank"/>
+        </record>
+
+        <!-- Team Member Group -->
+        <record id="group_bank_idea_team_member" model="res.groups">
+            <field name="name">Idea Team Member</field>
+            <field name="category_id" ref="module_category_initiative_ideas_bank"/>
+        </record>
+
+        <!-- المدير يشوف كل الأفكار -->
+        <record id="rule_initiative_ideas_bank_manager" model="ir.rule">
+            <field name="name">Manager: See All Ideas</field>
+            <field name="model_id" ref="model_initiative_ideas_bank"/>
+            <field name="groups" eval="[(4, ref('initiative_ideas_bank.group_idea_manager')), (4, ref('initiative_ideas_bank.group_bank_idea_bank_manager'))]"/>
+            <field name="domain_force">[(1,'=',1)]</field>
+        </record>
+
+        <!-- قاعدة للمستخدمين: يشوف أفكاره فقط -->
+        <record id="rule_initiative_ideas_bank_user_and_team" model="ir.rule">
+            <field name="name">User and Team Member Access</field>
+            <field name="model_id" ref="model_initiative_ideas_bank"/>
+            <field name="groups" eval="[(4, ref('initiative_ideas_bank.group_bank_idea_user')),(4, ref('initiative_ideas_bank.group_bank_idea_team_member'))]"/>
+            <field name="domain_force">[('idea_owner','=',user.partner_id.id)]
+            </field>
+        </record>
+
+    </data>
+</odoo>

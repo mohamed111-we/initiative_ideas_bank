@@ -1,0 +1,59 @@
+<odoo>
+    <!-- المرحلة 1: طلب حالة جديد -->
+    <record id="idea_phase_request" model="initiative.ideas.bank.type">
+        <field name="name">طلب فكره جديد</field>
+        <field name="sequence">0</field>
+        <field name="stage">start</field>
+        <field name="button_state_name">استقبال الفكرة</field>
+    </record>
+
+    <!-- المرحلة الجديدة: استقبال الفكرة -->
+    <record id="idea_phase_reception" model="initiative.ideas.bank.type">
+        <field name="name">استقبال الفكرة</field>
+        <field name="sequence">1</field>
+        <field name="stage">normal</field>
+        <field name="button_state_name">التقييم المبدائي</field>
+        <field name="button_pre_state_name">طلب فكره جديد</field>
+        <field name="previous_status_id" ref="idea_phase_request"/>
+    </record>
+
+    <!-- المرحلة 3: التقييم المبدئي -->
+    <record id="idea_phase_initial_eval" model="initiative.ideas.bank.type">
+        <field name="name">التقييم المبدائي</field>
+        <field name="sequence">2</field>
+        <field name="stage">normal</field>
+        <field name="button_state_name">مرحله الدراسه</field>
+        <field name="button_pre_state_name">استقبال الفكرة</field>
+        <field name="previous_status_id" ref="idea_phase_reception"/>
+    </record>
+
+    <!-- المرحلة 4: مرحلة الدراسة -->
+    <record id="idea_phase_study" model="initiative.ideas.bank.type">
+        <field name="name">مرحلة الدراسة</field>
+        <field name="sequence">3</field>
+        <field name="stage">normal</field>
+        <field name="button_state_name">مرحلة التنفيذ</field>
+        <field name="button_pre_state_name">التقييم المبدائي</field>
+        <field name="previous_status_id" ref="idea_phase_initial_eval"/>
+    </record>
+
+    <!-- المرحلة 5: مرحلة التنفيذ -->
+    <record id="idea_phase_execution" model="initiative.ideas.bank.type">
+        <field name="name">مرحلة التنفيذ</field>
+        <field name="sequence">4</field>
+        <field name="stage">approved</field>
+        <field name="button_state_name">مرحلة الرفض</field>
+        <field name="button_pre_state_name">مرحلة الدراسة</field>
+        <field name="previous_status_id" ref="idea_phase_study"/>
+    </record>
+
+    <!-- المرحلة 6: مرحلة رفض -->
+    <record id="idea_phase_refuse" model="initiative.ideas.bank.type">
+        <field name="name">مرحلة الرفض</field>
+        <field name="sequence">5</field>
+        <field name="stage">approved</field>
+        <field name="button_state_name"> </field>
+        <field name="button_pre_state_name">مرحلة التنفيذ</field>
+        <field name="previous_status_id" ref="idea_phase_execution"/>
+    </record>
+</odoo>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="email_template_idea_owner" model="mail.template">
+        <field name="name">Email Template Idea Owner</field>
+        <field name="model_id" ref="initiative_ideas_bank.model_initiative_ideas_bank"/>
+        <field name="email_from">{{ user.email or '' }}</field>
+        <field name="email_to">{{ object.idea_owner.email or '' }}</field>
+        <field name="subject">Phase change notification to the idea owner: {{ object.name or 'Untitled Idea' }}</field>
+        <field name="body_html"><![CDATA[
+        <div style="font-family: Arial, sans-serif; line-height: 1.6;">
+
+            <p>Dear <strong><t t-esc="object.idea_owner.name or 'Idea Owner'"/></strong>,</p>
+
+            <p>Your idea "<strong><t t-esc="object.name or 'Untitled Idea'"/></strong>" has been updated.</p>
+
+            <ul>
+                <li>New Stage: <t t-esc="object.stage_id.name or 'Unknown'"/></li>
+                <li>Action Taken: <t t-esc="object.action_taken or 'No action specified'"/></li>
+            </ul>
+
+            <p>You can view your idea here:
+                <a t-att-href="object.get_base_url() + '/web#id=' + str(object.id) + '&amp;model=initiative.ideas.bank&amp;view_type=form'"
+                   style="color: #007BFF; text-decoration: none;">
+                    View Idea
+                </a>
+            </p>
+
+            <p>Thank you,<br/>
+            <strong><t t-esc="user.name or 'System'"/></strong></p>
+        </div>
+        ]]></field>
+    </record>
+
+</odoo>
