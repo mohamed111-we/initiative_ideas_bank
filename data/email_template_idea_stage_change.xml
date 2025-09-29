@@ -7,18 +7,25 @@
         <field name="subject">Update on Your Idea: {{ object.name }}</field>
         <field name="body_html"><![CDATA[
             <div>
-                <p>Dear <t t-esc="object.idea_owner.name"/>,</p>
+
+                <p>Dear
+                    <t t-foreach="enumerate(object.stage_id.notify_users)" t-as="item">
+                        <t t-esc="item[1].name"/>
+                        <t t-if="item[0] &lt; len(object.stage_id.notify_users) - 1">, </t>
+                    </t>
+                </p>
+
                 <p>Your idea <strong><t t-esc="object.name"/></strong> has been updated:</p>
                 <ul>
-                    <li>To: <t t-esc="ctx['new_stage_name'] or 'Unknown'"/></li>
-                    <li>Action taken: <t t-esc="ctx['action_taken'] or 'None'"/></li>
+                     <li>To: <t t-esc="ctx.get('new_stage_name', 'Unknown')"/></li>
+                    <li>Action taken: <t t-esc="ctx.get('action_taken', 'None')"/></li>
                     <t t-set="reason" t-value="ctx.get('reason')"/>
                     <t t-if="reason">
                         <li>Reason / Comment: <t t-esc="reason"/></li>
                     </t>
                 </ul>
                 <p>You can view your idea here:
-                    <a t-att-href="object.get_base_url() + '/web#id=' + str(object.id) + '&amp;model=initiative.ideas.bank&amp;view_type=form'">
+                    <a t-att-href="object.get_base_url() + '/web#id=' + str(object.id) + '&amp;model=initiative.ideas.bank&amp;view_type=form'"
                         View Idea
                     </a>
                 </p>

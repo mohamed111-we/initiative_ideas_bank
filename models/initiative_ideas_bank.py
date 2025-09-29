@@ -1,5 +1,3 @@
-from email.policy import default
-
 from odoo import models, fields, api, _
 from odoo.exceptions import AccessError, ValidationError
 
@@ -20,8 +18,16 @@ class InitiativeIdeasBank(models.Model):
     stage_id = fields.Many2one(
         'initiative.ideas.bank.type',
         'Current Status',
-        default=_default_stage_id
+        default=_default_stage_id,
+        tracking=1
     )
+
+    _track_template = {
+        'stage_id': {
+            'initiative_ideas_bank.email_template_idea_stage_change': lambda self, record, old_stage, new_stage: bool(
+                new_stage),
+        },
+    }
 
     idea_owner = fields.Many2one(
         'res.partner',
@@ -104,7 +110,8 @@ class InitiativeIdeasBank(models.Model):
     def _compute_is_last_stage(self):
         for rec in self:
             if rec.stage_id:
-                max_sequence = self.env['initiative.ideas.bank.type'].search([], order='sequence desc',limit=1).sequence
+                max_sequence = self.env['initiative.ideas.bank.type'].search([], order='sequence desc',
+                                                                             limit=1).sequence
                 rec.is_last_stage = rec.stage_id.sequence == max_sequence
             else:
                 rec.is_last_stage = False
@@ -131,45 +138,83 @@ class InitiativeIdeasBank(models.Model):
         for rec in self:
             rec.has_previous_stage = bool(rec.stage_id and rec.stage_id.previous_status_id)
 
-    def write(self, vals):
-        old_stage_ids = {idea.id: idea.stage_id for idea in self}
-        res = super(InitiativeIdeasBank, self).write(vals)
-        if 'stage_id' in vals:
-            for idea in self:
-                old_stage = old_stage_ids.get(idea.id)
-                new_stage = idea.stage_id
-                if new_stage != old_stage:
-                    template = new_stage.mail_template_id
-                    if template:
-                        # =================
-                        emails = [email for email in new_stage.notify_users.mapped('email') if email]
+    def _track_template(self, changes):
+        res = super()._track_template(changes)
 
+        # لو الـ stage_id اتغير
+        if 'stage_id' in changes:
+            for idea in self:
+                old_stage = idea._origin.stage_id
+                new_stage = idea.stage_id
+
+                # Debug
+                print("=== STAGE CHANGED ===")
+                print("OLD:", old_stage.name if old_stage else False)
+                print("NEW:", new_stage.name if new_stage else False)
+
+                # لو في تغيير فعلاً
+                if old_stage == new_stage:
+                # if old_stage != new_stage:
+                    template = new_stage.mail_template_id
+                    print("template==================", template)
+                    if template:
+                        emails = [email for email in new_stage.notify_users.mapped('email') if email]
                         if not emails and idea.idea_owner and idea.idea_owner.email:
                             emails = [idea.idea_owner.email]
 
-                        # =================
-
-                        if not emails:
-                            raise ValidationError(
-                                _("Cannot send email: No valid email found for notify_users or idea owner.")
+                        if emails:
+                            email_to = ",".join(emails)
+                            template.with_context(
+                                old_stage_name=old_stage.name if old_stage else 'No previous stage',
+                                new_stage_name=new_stage.name if new_stage else 'No stage',
+                                user=self.env.user.name,
+                                action_taken=idea.action_taken or 'No action specified'
+                            ).send_mail(
+                                idea.id,
+                                force_send=True,
+                                email_values={
+                                    'email_to': email_to
+                                }
                             )
-
-                        email_to = ','.join(emails)
-
-                        template.with_context(
-                            old_stage_name=old_stage.name if old_stage else 'No previous stage',
-                            new_stage_name=new_stage.name if new_stage else 'No stage',
-                            user=self.env.user.name,
-                            action_taken=idea.action_taken or 'No action specified'
-                        ).send_mail(
-                            idea.id,
-                            force_send=True,
-                            email_values={
-                                'subject': f'Idea Stage Changed: {idea.name}',
-                                'email_to': email_to
-                            }
-                        )
         return res
+
+    # def write(self, vals):
+    #     old_stage_ids = {idea.id: idea.stage_id for idea in self}
+    #     res = super(InitiativeIdeasBank, self).write(vals)
+    #     if 'stage_id' in vals:
+    #         for idea in self:
+    #             old_stage = old_stage_ids.get(idea.id)
+    #             new_stage = idea.stage_id
+    #
+    #             if new_stage != old_stage:
+    #                 template = new_stage.mail_template_id
+    #                 if template:
+    #                     emails = [email for email in new_stage.notify_users.mapped('email') if email]
+    #
+    #                     if not emails and idea.idea_owner and idea.idea_owner.email:
+    #                         emails = [idea.idea_owner.email]
+    #
+    #                     if not emails:
+    #                         raise ValidationError(
+    #                             _("Cannot send email: No valid email found for notify_users or idea owner.")
+    #                         )
+    #
+    #                     email_to = ','.join(emails)
+    #
+    #                     template.with_context(
+    #                         old_stage_name=old_stage.name if old_stage else 'No previous stage',
+    #                         new_stage_name=new_stage.name if new_stage else 'No stage',
+    #                         user=self.env.user.name,
+    #                         action_taken=idea.action_taken or 'No action specified'
+    #                     ).send_mail(
+    #                         idea.id,
+    #                         force_send=True,
+    #                         email_values={
+    #                             'subject': f'Idea Stage Changed: {idea.name}',
+    #                             'email_to': email_to
+    #                         }
+    #                     )
+    #     return res
 
     def notify_owner_stage_change(self, old_stage=None, new_stage=None, action_taken=None, reason=None):
         """Send notification to idea owner using the standard 'Stage Change' template."""
@@ -217,7 +262,6 @@ class InitiativeIdeasBank(models.Model):
     #             'auto_delete': True
     #         }
     #     )
-
 
     def action_previous_state(self):
         self.ensure_one()
@@ -324,14 +368,15 @@ class IdeaCommentHistory(models.Model):
     previous_stage = fields.Char('Previous Stage')
     new_stage = fields.Char('New Stage')
 
-class IdeaObservationHistory(models.Model):
-      _name = 'idea.observation.history'
-      _description = 'Idea Observation History'
-      _order = 'create_date desc'
 
-      idea_id = fields.Many2one('initiative.ideas.bank', string='Idea')
-      observations = fields.Text('Observations', required=True)
-      user_id = fields.Many2one('res.users', string='Added By', default=lambda self: self.env.user)
-      date = fields.Datetime('Date', default=fields.Datetime.now)
-      previous_stage = fields.Char('Previous Stage')
-      new_stage = fields.Char('New Stage')
+class IdeaObservationHistory(models.Model):
+    _name = 'idea.observation.history'
+    _description = 'Idea Observation History'
+    _order = 'create_date desc'
+
+    idea_id = fields.Many2one('initiative.ideas.bank', string='Idea')
+    observations = fields.Text('Observations', required=True)
+    user_id = fields.Many2one('res.users', string='Added By', default=lambda self: self.env.user)
+    date = fields.Datetime('Date', default=fields.Datetime.now)
+    previous_stage = fields.Char('Previous Stage')
+    new_stage = fields.Char('New Stage')

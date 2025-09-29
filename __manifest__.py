@@ -12,7 +12,7 @@
         'security/ir.model.access.csv',
         'data/initiative_ideas_bank_type_data.xml',
         'data/mail_templates.xml',
-        'data/email_template_idea_stage_change.xml',
+        # 'data/email_template_idea_stage_change.xml',
         'data/mail_idea_owner.xml',
         'data/automation.xml',
         'views/views.xml',

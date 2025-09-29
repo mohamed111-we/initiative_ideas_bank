@@ -6,20 +6,36 @@
         <field name="email_to">{{ object.idea_owner.email or '' }}</field>
         <field name="subject">Update on Your Idea: {{ object.name }}</field>
         <field name="body_html"><![CDATA[
-            <div>
-                <p>Dear <t t-esc="object.idea_owner.name"/>,</p>
-                <p>Your idea <strong><t t-esc="object.name"/></strong> has been updated:</p>
+            <div style="padding:0px;width:600px;margin:auto;background:#FFFFFF;color:#000;direction:rtl;">
+                <p>Dear
+                    <t t-foreach="enumerate(object.stage_id.notify_users)" t-as="item">
+                        <t t-esc="item[1].name"/>
+                        <t t-if="item[0] &lt; len(object.stage_id.notify_users) - 1">, </t>
+                    </t>
+                </p>
+
+                <p>
+                    We hope this message finds you well.<br/>
+                    We are pleased to inform you that The status of idea has been updated in the Ideas bank system.<br/>
+                    Please find the updated details below:
+                </p>
+
+                <p>The idea <strong><t t-esc="object.name"/></strong> has been updated:</p>
+                <p>The owner of the idea :  <strong><t t-esc="object.idea_owner.name"/></strong></p>
+
                 <ul>
-                    <li>To: <t t-esc="ctx['new_stage_name'] or 'Unknown'"/></li>
-                    <li>Action taken: <t t-esc="ctx['action_taken'] or 'None'"/></li>
+                    <li>To: <t t-esc="ctx.get('new_stage_name', 'Unknown')"/></li>
+                    <li>Action taken: <t t-esc="ctx.get('action_taken', 'None')"/></li>
                 </ul>
-                <p>You can view your idea here:
+
+                <p>You can view idea here:
                     <a t-att-href="object.get_base_url() + '/web#id=' + str(object.id) + '&amp;model=initiative.ideas.bank&amp;view_type=form'">
                         View Idea
                     </a>
                 </p>
+
                 <p>Thank you,<br/>
-                <t t-esc="user.name"/></p>
+                <t t-esc="ctx.get('user', '')"/></p>
             </div>
         ]]></field>
     </record>

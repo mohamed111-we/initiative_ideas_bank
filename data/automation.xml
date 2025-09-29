@@ -9,13 +9,17 @@
             <field name="state">mail_post</field>
             <field name="template_id" ref="initiative_ideas_bank.email_template_idea_owner"/>
             <field name="mail_post_method">email</field>
+            <field name="binding_model_id" ref="initiative_ideas_bank.model_initiative_ideas_bank"/>
+            <field name="binding_view_types">tree</field>
         </record>
 
+        <!-- Automation Rule -->
         <record id="notify_idea_owner_stage_change_rule" model="base.automation">
             <field name="name">Notify Idea Owner on Stage Change</field>
             <field name="model_id" ref="initiative_ideas_bank.model_initiative_ideas_bank"/>
-            <field name="trigger">on_write</field>
-            <field name="trigger_field_ids" eval="[(6, 0, [ref('initiative_ideas_bank.field_initiative_ideas_bank__stage_id')])]"/>
+            <field name="trigger">on_create_or_write</field>
+<!--            <field name="trigger_field_ids" eval="[(6, 0, [ref('initiative_ideas_bank.field_initiative_ideas_bank__stage_id')])]"/>-->
+            <field name="trigger_field_ids" model="ir.model.fields" eval="obj().search([('model', '=', 'initiative.ideas.bank'), ('name', '=', 'stage_id')])"/>
             <field name="action_server_ids" eval="[(6, 0, [ref('initiative_ideas_bank.notify_idea_owner_stage_change_action')])]"/>
         </record>
 

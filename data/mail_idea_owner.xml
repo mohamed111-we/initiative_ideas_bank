@@ -10,7 +10,7 @@
         <field name="body_html"><![CDATA[
         <div style="font-family: Arial, sans-serif; line-height: 1.6;">
 
-            <p>Dear <strong><t t-esc="object.idea_owner.name or 'Idea Owner'"/></strong>,</p>
+            <p>Dear <strong><t t-esc="object.idea_owner.name or 'Idea Owner'"/></strong></p>
 
             <p>Your idea "<strong><t t-esc="object.name or 'Untitled Idea'"/></strong>" has been updated.</p>
 

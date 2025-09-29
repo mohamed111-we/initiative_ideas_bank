@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 17.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-09-23 01:21+0000\n"
-"PO-Revision-Date: 2025-09-23 01:21+0000\n"
+"POT-Creation-Date: 2025-09-27 13:27+0000\n"
+"PO-Revision-Date: 2025-09-27 13:27+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -16,100 +16,135 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: initiative_ideas_bank
-#: model:mail.template,body_html:initiative_ideas_bank.email_template_idea_owner_stage_change
-msgid ""
-"\n"
-"            <div>\n"
-"                <p>Dear <t t-esc=\"object.idea_owner.name\"/>,</p>\n"
-"                <p>Your idea <strong><t t-esc=\"object.name\"/></strong> has been updated:</p>\n"
-"                <ul>\n"
-"                    <li>From: <t t-esc=\"ctx['old_stage_name'] or 'Unknown'\"/></li>\n"
-"                    <li>To: <t t-esc=\"ctx['new_stage_name'] or 'Unknown'\"/></li>\n"
-"                    <li>Action taken: <t t-esc=\"ctx['action_taken'] or 'None'\"/></li>\n"
-"                    <t t-set=\"reason\" t-value=\"ctx.get('reason')\"/>\n"
-"                    <t t-if=\"reason\">\n"
-"                        <li>Reason / Comment: <t t-esc=\"reason\"/></li>\n"
-"                    </t>\n"
-"                </ul>\n"
-"                <p>You can view your idea here:\n"
-"                    <a t-att-href=\"object.get_base_url() + '/web#id=' + str(object.id) + '&amp;model=initiative.ideas.bank&amp;view_type=form'\">\n"
-"                        View Idea\n"
-"                    </a>\n"
-"                </p>\n"
-"                <p>Thank you,<br/>\n"
-"                <t t-esc=\"user.name\"/></p>\n"
-"            </div>\n"
-"        "
-msgstr ""
-"\n"
-"            <div>\n"
-"                <p style=\"margin:0px 0 16px 0;box-sizing:border-box;\">عزيزي/عزيزتي <t t-esc=\"object.idea_owner.name\">,</t></p>\n"
-"                <p style=\"margin:0px 0 16px 0;box-sizing:border-box;\">تم تحديث فكرتك <strong style=\"box-sizing:border-box;font-weight:bolder;\"><t t-esc=\"object.name\"></t></strong>:</p>\n"
-"                <ul style=\"padding:0 0 0 32px;margin:0px 0 16px 0;box-sizing:border-box;list-style-type:disc;\">\n"
-"                    <li>من: <t t-esc=\"ctx['old_stage_name'] or 'غير معروف'\"></t></li>\n"
-"                    <li>إلى: <t t-esc=\"ctx['new_stage_name'] or 'غير معروف'\"></t></li>\n"
-"                    <li>الإجراء المتخذ: <t t-esc=\"ctx['action_taken'] or 'لا يوجد'\"></t></li>\n"
-"                    <t t-set=\"reason\" t-value=\"ctx.get('reason')\">\n"
-"                    <t t-if=\"reason\">\n"
-"                        <li>السبب / التعليق: <t t-esc=\"reason\"></t></li>\n"
-"                    </t>\n"
-"                </t></ul>\n"
-"                <p style=\"margin:0px 0 16px 0;box-sizing:border-box;\">يمكنك عرض فكرتك هنا:\n"
-"                    <a t-att-href=\"object.get_base_url() + '/web#id=' + str(object.id) + '&amp;model=initiative.ideas.bank&amp;view_type=form'\" style=\"text-decoration: none; box-sizing: border-box; color: #d1d1d1;\">\n"
-"                        عرض الفكرة\n"
-"                    </a>\n"
-"                </p>\n"
-"                <p style=\"margin:0px 0 16px 0;box-sizing:border-box;\">شكراً لك,<br>\n"
-"                <t t-esc=\"user.name\"></t></p>\n"
-"            </div>\n"
-"        "
-
-#. module: initiative_ideas_bank
 #: model:mail.template,body_html:initiative_ideas_bank.email_template_idea_stage_change
 msgid ""
 "\n"
-"            <div>\n"
-"                <p>Dear <t t-esc=\"object.idea_owner.name\"/>,</p>\n"
-"                <p>Your idea <strong><t t-esc=\"object.name\"/></strong> has been updated:</p>\n"
+"            <div style="padding:0px;width:600px;margin:auto;background:#FFFFFF;color:#000;direction:rtl;">\n"
+"                <p>Dear : \n"
+"                    <t t-foreach=\"enumerate(object.stage_id.notify_users)\" t-as=\"item\">\n"
+"                        <t t-esc=\"item[1].name\"/>\n"
+"                        <t t-if=\"item[0] &lt; len(object.stage_id.notify_users) - 1\">, </t>\n"
+"                    </t>\n"
+"                </p>\n"
+"\n"
+"\n"
+"\n"
+"                <p>\n"
+"                    We hope this message finds you well.<br/>\n"
+"                    We are pleased to inform you that The status of idea has been updated in the Ideas bank system.<br/>\n"
+"                    Please find the updated details below:\n"
+"                </p>\n"
+"\n"
+"                <p>The idea instead of your idea <strong><t t-esc=\"object.name\"/></strong> has been updated:</p>\n"
+"                <p>The owner of the idea :  <strong><t t-esc=\"object.idea_owner.name\"/></strong></p>\n"
+"\n"
 "                <ul>\n"
-"                    <li>From: <t t-esc=\"ctx['old_stage_name'] or 'Unknown'\"/></li>\n"
-"                    <li>To: <t t-esc=\"ctx['new_stage_name'] or 'Unknown'\"/></li>\n"
-"                    <li>Action taken: <t t-esc=\"ctx['action_taken'] or 'None'\"/></li>\n"
+"                    <li>To: <t t-esc=\"ctx.get('new_stage_name', 'Unknown')\"/></li>\n"
+"                    <li>Action taken: <t t-esc=\"ctx.get('action_taken', 'None')\"/></li>\n"
 "                </ul>\n"
-"                <p>You can view your idea here:\n"
+"\n"
+"                <p>You can view idea here:\n"
 "                    <a t-att-href=\"object.get_base_url() + '/web#id=' + str(object.id) + '&amp;model=initiative.ideas.bank&amp;view_type=form'\">\n"
 "                        View Idea\n"
 "                    </a>\n"
 "                </p>\n"
+"\n"
 "                <p>Thank you,<br/>\n"
-"                <t t-esc=\"user.name\"/></p>\n"
+"                <t t-esc=\"ctx.get('user', '')\"/></p>\n"
 "            </div>\n"
 "        "
 msgstr ""
 "\n"
-"            <div>\n"
-"                <p>عزيزي <t t-esc=\"object.idea_owner.name\"/>,</p>\n"
-"                <p>تم تحديث فكرتك <strong><t t-esc=\"object.name\"/></strong>:</p>\n"
+"            <div style=\"padding:0px;width:600px;margin:auto;background:#FFFFFF;color:#000;direction:rtl;\">\n"
+"                <p>عزيزي/عزيزتي : \n"
+"                    <t t-foreach=\"enumerate(object.stage_id.notify_users)\" t-as=\"item\">\n"
+"                        <t t-esc=\"item[1].name\"/>\n"
+"                        <t t-if=\"item[0] &lt; len(object.stage_id.notify_users) - 1\">، </t>\n"
+"                    </t>\n"
+"                </p>\n"
+"\n"
+"                <p>\n"
+"                    نأمل أن تصلكم هذه الرسالة وأنتم بخير.<br/>\n"
+"                    يسرنا إبلاغكم بأنه تم تحديث حالة الفكرة في نظام بنك الأفكار.<br/>\n"
+"                    يرجى الاطلاع على التفاصيل المحدثة أدناه:\n"
+"                </p>\n"
+"\n"
+"                <p>تم تحديث الفكرة <strong><t t-esc=\"object.name\"/></strong> كما يلي:</p>\n"
+"                <p>مالك الفكرة: <strong><t t-esc=\"object.idea_owner.name\"/></strong></p>\n"
+"\n"
 "                <ul>\n"
-"                    <li>من مرحلة: <t t-esc=\"ctx['old_stage_name'] or 'غير معروف'\"/></li>\n"
-"                    <li>إلى مرحلة: <t t-esc=\"ctx['new_stage_name'] or 'غير معروف'\"/></li>\n"
-"                    <li>الإجراء المتخذ: <t t-esc=\"ctx['action_taken'] or 'لا شيء'\"/></li>\n"
+"                    <li>إلى: <t t-esc=\"ctx.get('new_stage_name', 'غير معروف')\"/></li>\n"
+"                    <li>الإجراء المتخذ: <t t-esc=\"ctx.get('action_taken', 'لا يوجد')\"/></li>\n"
 "                </ul>\n"
-"                <p>يمكنك عرض فكرتك هنا:\n"
+"\n"
+"                <p>يمكنك عرض الفكرة هنا:\n"
 "                    <a t-att-href=\"object.get_base_url() + '/web#id=' + str(object.id) + '&amp;model=initiative.ideas.bank&amp;view_type=form'\">\n"
 "                        عرض الفكرة\n"
 "                    </a>\n"
 "                </p>\n"
-"                <p>شكراً لك,<br/>\n"
-"                <t t-esc=\"user.name\"/></p>\n"
+"\n"
+"                <p>شكرًا لكم،<br/>\n"
+"                <t t-esc=\"ctx.get('user', '')\"/></p>\n"
 "            </div>\n"
+"        "
+
+
+#. module: initiative_ideas_bank
+#: model:mail.template,body_html:initiative_ideas_bank.email_template_idea_owner
+msgid ""
+"\n"
+"        <div style=\"font-family: Arial, sans-serif; line-height: 1.6;\">\n"
+"\n"
+"            <p>Dear <strong><t t-esc=\"object.idea_owner.name or 'Idea Owner'\"/></strong></p>\n"
+"\n"
+"            <p>Your idea \"<strong><t t-esc=\"object.name or 'Untitled Idea'\"/></strong>\" has been updated.</p>\n"
+"\n"
+"            <ul>\n"
+"                <li>New Stage: <t t-esc=\"object.stage_id.name or 'Unknown'\"/></li>\n"
+"                <li>Action Taken: <t t-esc=\"object.action_taken or 'No action specified'\"/></li>\n"
+"            </ul>\n"
+"\n"
+"            <p>You can view your idea here:\n"
+"                <a t-att-href=\"object.get_base_url() + '/web#id=' + str(object.id) + '&amp;model=initiative.ideas.bank&amp;view_type=form'\"\n"
+"                   style=\"color: #007BFF; text-decoration: none;\">\n"
+"                    View Idea\n"
+"                </a>\n"
+"            </p>\n"
+"\n"
+"            <p>Thank you,<br/>\n"
+"            <strong><t t-esc=\"user.name or 'System'\"/></strong></p>\n"
+"        </div>\n"
+"        "
+msgstr ""
+"\n"
+"        <div style=\"font-family: Arial, sans-serif; line-height: 1.6;\">\n"
+"\n"
+"            <p>عزيزي/عزيزتي <strong><t t-esc=\"object.idea_owner.name or 'مالك الفكرة'\"/></strong></p>\n"
+"\n"
+"            <p>تم تحديث فكرتك \"<strong><t t-esc=\"object.name or 'فكرة بدون عنوان'\"/></strong>\".</p>\n"
+"\n"
+"            <ul>\n"
+"                <li>المرحلة الجديدة: <t t-esc=\"object.stage_id.name or 'غير معروف'\"/></li>\n"
+"                <li>الإجراء المتخذ: <t t-esc=\"object.action_taken or 'لم يتم تحديد إجراء'\"/></li>\n"
+"            </ul>\n"
+"\n"
+"            <p>يمكنك عرض فكرتك هنا:\n"
+"                <a t-att-href=\"object.get_base_url() + '/web#id=' + str(object.id) + '&amp;model=initiative.ideas.bank&amp;view_type=form'\"\n"
+"                   style=\"color: #007BFF; text-decoration: none;\">\n"
+"                    عرض الفكرة\n"
+"                </a>\n"
+"            </p>\n"
+"\n"
+"            <p>شكرًا لكم،<br/>\n"
+"            <strong><t t-esc=\"user.name or 'النظام'\"/></strong></p>\n"
+"        </div>\n"
 "        "
 
 
 #. module: initiative_ideas_bank
 #: model:ir.model.fields,field_description:initiative_ideas_bank.field_initiative_ideas_bank__message_needaction
 msgid "Action Needed"
-msgstr "الإجراء المطلوب"
+msgstr "يتطلب إجراء"
 
 #. module: initiative_ideas_bank
 #: model:ir.model.fields,field_description:initiative_ideas_bank.field_initiative_ideas_bank__action_taken
@@ -120,23 +155,23 @@ msgstr "الإجراء المتخذ"
 #: model:ir.model.fields,field_description:initiative_ideas_bank.field_idea_comment_history__user_id
 #: model:ir.model.fields,field_description:initiative_ideas_bank.field_idea_observation_history__user_id
 msgid "Added By"
-msgstr "أُضيف بواسطة"
+msgstr "أضيف بواسطة"
 
 #. module: initiative_ideas_bank
 #: model_terms:ir.ui.view,arch_db:initiative_ideas_bank.view_initiative_ideas_bank_form
 msgid "Approve"
-msgstr "اعتماد"
+msgstr "الموافقة"
 
 #. module: initiative_ideas_bank
 #: model:ir.model.fields.selection,name:initiative_ideas_bank.selection__initiative_ideas_bank__action_taken__approved
 #: model:ir.model.fields.selection,name:initiative_ideas_bank.selection__initiative_ideas_bank_type__stage__approved
 msgid "Approved"
-msgstr "معتمد"
+msgstr "تمت الموافقة"
 
 #. module: initiative_ideas_bank
 #: model_terms:ir.ui.view,arch_db:initiative_ideas_bank.view_modify_idea_wizard_form
 msgid "Are you sure you want to return to the previous stage?"
-msgstr "هل أنت متأكد من الرجوع إلى المرحلة السابقة؟"
+msgstr "هل أنت متأكد أنك تريد العودة إلى المرحلة السابقة؟"
 
 #. module: initiative_ideas_bank
 #: model:ir.model.fields,field_description:initiative_ideas_bank.field_initiative_ideas_bank__message_attachment_count
@@ -146,17 +181,18 @@ msgstr "عدد المرفقات"
 #. module: initiative_ideas_bank
 #: model:ir.model.fields,field_description:initiative_ideas_bank.field_initiative_ideas_bank__button_label
 msgid "Button Label"
-msgstr "تسمية الزر"
+msgstr "عنوان الزر"
 
 #. module: initiative_ideas_bank
 #: model:ir.model.fields,field_description:initiative_ideas_bank.field_initiative_ideas_bank__button_previous_label
 msgid "Button Previous Label"
-msgstr "تسمية الزر السابق"
+msgstr "عنوان زر العودة"
 
 #. module: initiative_ideas_bank
 #: model:ir.model.fields,field_description:initiative_ideas_bank.field_initiative_ideas_bank__check_group
 msgid "Can See Buttons"
-msgstr "لديه صلاحية لروية الازرار"
+msgstr "يمكنه رؤية الأزرار"
+
 
 #. module: initiative_ideas_bank
 #: model_terms:ir.ui.view,arch_db:initiative_ideas_bank.view_comment_idea_wizard_form
@@ -164,15 +200,6 @@ msgstr "لديه صلاحية لروية الازرار"
 #: model_terms:ir.ui.view,arch_db:initiative_ideas_bank.view_refuse_reason_wizard_form
 msgid "Cancel"
 msgstr "إلغاء"
-
-#. module: initiative_ideas_bank
-#. odoo-python
-#: code:addons/custom_2/initiative_ideas_bank/models/initiative_ideas_bank.py:0
-#: code:addons/initiative_ideas_bank/models/initiative_ideas_bank.py:0
-#, python-format
-msgid ""
-"Cannot send email: No valid email found for notify_users or idea owner."
-msgstr ""
 
 #. module: initiative_ideas_bank
 #: model:ir.model.fields,field_description:initiative_ideas_bank.field_comment_idea_wizard__reason
@@ -183,7 +210,7 @@ msgstr "تعليق"
 #. module: initiative_ideas_bank
 #: model:ir.model,name:initiative_ideas_bank.model_comment_idea_wizard
 msgid "Comment Idea Wizard"
-msgstr "معالج التعليق على الفكرة"
+msgstr "معالج إضافة تعليق على الفكرة"
 
 #. module: initiative_ideas_bank
 #: model:ir.model.fields,field_description:initiative_ideas_bank.field_initiative_ideas_bank__comment_ids
@@ -226,7 +253,7 @@ msgstr "تم الإنشاء بواسطة"
 #: model:ir.model.fields,field_description:initiative_ideas_bank.field_modify_idea_wizard__create_date
 #: model:ir.model.fields,field_description:initiative_ideas_bank.field_refuse_reason_wizard__create_date
 msgid "Created on"
-msgstr "تاريخ الإنشاء"
+msgstr "تم الإنشاء في"
 
 #. module: initiative_ideas_bank
 #: model:ir.model.fields,field_description:initiative_ideas_bank.field_initiative_ideas_bank__stage_id
@@ -239,7 +266,7 @@ msgstr "الحالة الحالية"
 #: code:addons/initiative_ideas_bank/wizard/comment_idea_wizard.py:0
 #, python-format
 msgid "Current stage not found"
-msgstr ""
+msgstr "المرحلة الحالية غير موجودة"
 
 #. module: initiative_ideas_bank
 #: model:ir.model.fields,field_description:initiative_ideas_bank.field_idea_comment_history__date
@@ -256,12 +283,17 @@ msgstr "التاريخ"
 #: model:ir.model.fields,field_description:initiative_ideas_bank.field_modify_idea_wizard__display_name
 #: model:ir.model.fields,field_description:initiative_ideas_bank.field_refuse_reason_wizard__display_name
 msgid "Display Name"
-msgstr "اسم العرض"
+msgstr "الاسم المعروض"
 
 #. module: initiative_ideas_bank
 #: model:ir.model.fields,field_description:initiative_ideas_bank.field_initiative_ideas_bank_type__mail_template_id
 msgid "Email Template"
 msgstr "قالب البريد الإلكتروني"
+
+#. module: initiative_ideas_bank
+#: model:mail.template,name:initiative_ideas_bank.email_template_idea_owner
+msgid "Email Template Idea Owner"
+msgstr "قالب البريد الإلكتروني لمالك الفكرة"
 
 #. module: initiative_ideas_bank
 #: model_terms:ir.ui.view,arch_db:initiative_ideas_bank.view_comment_idea_wizard_form
@@ -297,7 +329,7 @@ msgstr "لديه مرحلة سابقة"
 #: model:ir.model.fields,field_description:initiative_ideas_bank.field_modify_idea_wizard__id
 #: model:ir.model.fields,field_description:initiative_ideas_bank.field_refuse_reason_wizard__id
 msgid "ID"
-msgstr "المعرّف"
+msgstr "المعرف"
 
 #. module: initiative_ideas_bank
 #: model:ir.model.fields,field_description:initiative_ideas_bank.field_comment_idea_wizard__idea_id
@@ -307,6 +339,7 @@ msgstr "المعرّف"
 #: model:ir.model.fields,field_description:initiative_ideas_bank.field_refuse_reason_wizard__idea_id
 msgid "Idea"
 msgstr "الفكرة"
+
 
 #. module: initiative_ideas_bank
 #: model:ir.model,name:initiative_ideas_bank.model_initiative_ideas_bank
@@ -323,27 +356,22 @@ msgstr "مدير بنك الأفكار"
 #. module: initiative_ideas_bank
 #: model:ir.model,name:initiative_ideas_bank.model_idea_comment_history
 msgid "Idea Comment History"
-msgstr "سجل التعليقات على الفكرة"
+msgstr "سجل تعليقات الأفكار"
 
 #. module: initiative_ideas_bank
 #: model:res.groups,name:initiative_ideas_bank.group_idea_manager
 msgid "Idea Manager"
-msgstr "مدير الأفكار"
+msgstr "مدير الفكرة"
 
 #. module: initiative_ideas_bank
 #: model:ir.model,name:initiative_ideas_bank.model_idea_observation_history
 msgid "Idea Observation History"
-msgstr "سجل الملاحظات على الفكرة"
+msgstr "سجل ملاحظات الأفكار"
 
 #. module: initiative_ideas_bank
 #: model:ir.model.fields,field_description:initiative_ideas_bank.field_initiative_ideas_bank__idea_owner
 msgid "Idea Owner"
-msgstr "صاحب الفكرة"
-
-#. module: initiative_ideas_bank
-#: model:mail.template,name:initiative_ideas_bank.email_template_idea_owner_stage_change
-msgid "Idea Owner Stage Change Notification"
-msgstr "إشعار تغيير مرحلة مالك الفكرة"
+msgstr "مالك الفكرة"
 
 #. module: initiative_ideas_bank
 #: model:ir.model,name:initiative_ideas_bank.model_initiative_ideas_bank_type
@@ -358,7 +386,7 @@ msgstr "إشعار تغيير مرحلة الفكرة"
 #. module: initiative_ideas_bank
 #: model:res.groups,name:initiative_ideas_bank.group_bank_idea_team_member
 msgid "Idea Team Member"
-msgstr "عضو فريق الأفكار"
+msgstr "عضو فريق الفكرة"
 
 #. module: initiative_ideas_bank
 #: model:ir.model.fields,field_description:initiative_ideas_bank.field_initiative_ideas_bank__name
@@ -369,7 +397,7 @@ msgstr "عنوان الفكرة"
 #. module: initiative_ideas_bank
 #: model:res.groups,name:initiative_ideas_bank.group_bank_idea_user
 msgid "Idea User"
-msgstr "مستخدم الأفكار"
+msgstr "مستخدم الفكرة"
 
 #. module: initiative_ideas_bank
 #. odoo-python
@@ -377,7 +405,7 @@ msgstr "مستخدم الأفكار"
 #: code:addons/initiative_ideas_bank/wizard/refuse_reason_wizard.py:0
 #, python-format
 msgid "Idea refused. Reason: %s"
-msgstr ""
+msgstr "تم رفض الفكرة. السبب: %s"
 
 #. module: initiative_ideas_bank
 #: model:ir.actions.act_window,name:initiative_ideas_bank.action_initiative_ideas_bank
@@ -388,18 +416,18 @@ msgstr "الأفكار"
 #. module: initiative_ideas_bank
 #: model:ir.model.fields,help:initiative_ideas_bank.field_initiative_ideas_bank__message_needaction
 msgid "If checked, new messages require your attention."
-msgstr "إذا تم التأشير عليها، فإن الرسائل الجديدة تتطلب انتباهك."
+msgstr "إذا تم التحديد، الرسائل الجديدة تتطلب انتباهك."
 
 #. module: initiative_ideas_bank
 #: model:ir.model.fields,help:initiative_ideas_bank.field_initiative_ideas_bank__message_has_error
 #: model:ir.model.fields,help:initiative_ideas_bank.field_initiative_ideas_bank__message_has_sms_error
 msgid "If checked, some messages have a delivery error."
-msgstr "إذا تم التأشير عليها، فإن بعض الرسائل بها خطأ في التسليم."
+msgstr "إذا تم التحديد، بعض الرسائل بها خطأ في التسليم."
 
 #. module: initiative_ideas_bank
 #: model:website.menu,name:initiative_ideas_bank.website_menu_initiative_ideas_bank
 msgid "Initiative Ideas Bank"
-msgstr "بنك الأفكار المبادرة"
+msgstr "بنك أفكار المبادرات"
 
 #. module: initiative_ideas_bank
 #: model:ir.model.fields,field_description:initiative_ideas_bank.field_initiative_ideas_bank__show_the_refuse_button
@@ -409,12 +437,12 @@ msgstr "هل زر الرفض"
 #. module: initiative_ideas_bank
 #: model:ir.model.fields,field_description:initiative_ideas_bank.field_initiative_ideas_bank__message_is_follower
 msgid "Is Follower"
-msgstr "هل هو متابع"
+msgstr "متابع"
 
 #. module: initiative_ideas_bank
 #: model:ir.model.fields,field_description:initiative_ideas_bank.field_initiative_ideas_bank__is_last_stage
 msgid "Is Last Stage"
-msgstr "اخر مرحلة"
+msgstr "هل المرحلة الأخيرة"
 
 #. module: initiative_ideas_bank
 #: model:ir.model.fields,field_description:initiative_ideas_bank.field_comment_idea_wizard__write_uid
@@ -436,7 +464,7 @@ msgstr "آخر تحديث بواسطة"
 #: model:ir.model.fields,field_description:initiative_ideas_bank.field_modify_idea_wizard__write_date
 #: model:ir.model.fields,field_description:initiative_ideas_bank.field_refuse_reason_wizard__write_date
 msgid "Last Updated on"
-msgstr "تاريخ آخر تحديث"
+msgstr "آخر تحديث في"
 
 #. module: initiative_ideas_bank
 #: model:ir.module.category,description:initiative_ideas_bank.module_category_initiative_ideas_bank
@@ -487,7 +515,8 @@ msgstr "المرحلة الجديدة"
 #: code:addons/initiative_ideas_bank/wizard/comment_idea_wizard.py:0
 #, python-format
 msgid "No idea selected in context"
-msgstr ""
+msgstr "لم يتم اختيار أي فكرة في السياق"
+
 
 #. module: initiative_ideas_bank
 #. odoo-python
@@ -495,17 +524,22 @@ msgstr ""
 #: code:addons/initiative_ideas_bank/models/initiative_ideas_bank.py:0
 #, python-format
 msgid "No previous stage available"
-msgstr ""
+msgstr "لا توجد مرحلة سابقة"
 
 #. module: initiative_ideas_bank
 #: model:ir.model.fields.selection,name:initiative_ideas_bank.selection__initiative_ideas_bank_type__stage__normal
 msgid "Normal"
-msgstr "عادي"
+msgstr "عادية"
 
 #. module: initiative_ideas_bank
 #: model:ir.model.fields,field_description:initiative_ideas_bank.field_initiative_ideas_bank_type__notify_users
 msgid "Notification Users"
-msgstr "اشعار المستخدمين"
+msgstr "المستخدمون لإرسال الإشعارات لهم"
+
+#. module: initiative_ideas_bank
+#: model:base.automation,name:initiative_ideas_bank.notify_idea_owner_stage_change_rule
+msgid "Notify Idea Owner on Stage Change"
+msgstr "إشعار صاحب الفكرة عند تغيير المرحلة"
 
 #. module: initiative_ideas_bank
 #: model:ir.model.fields,field_description:initiative_ideas_bank.field_initiative_ideas_bank__message_needaction_counter
@@ -520,12 +554,12 @@ msgstr "عدد الأخطاء"
 #. module: initiative_ideas_bank
 #: model:ir.model.fields,help:initiative_ideas_bank.field_initiative_ideas_bank__message_needaction_counter
 msgid "Number of messages requiring action"
-msgstr "عدد الرسائل التي تتطلب إجراء"
+msgstr "عدد الرسائل التي تتطلب إجراءً"
 
 #. module: initiative_ideas_bank
 #: model:ir.model.fields,help:initiative_ideas_bank.field_initiative_ideas_bank__message_has_error_counter
 msgid "Number of messages with delivery error"
-msgstr "عدد الرسائل التي بها خطأ في التسليم"
+msgstr "عدد الرسائل التي حدث بها خطأ في التسليم"
 
 #. module: initiative_ideas_bank
 #: model:ir.model.fields,field_description:initiative_ideas_bank.field_idea_observation_history__observations
@@ -542,7 +576,18 @@ msgstr "سجل الملاحظات"
 #. module: initiative_ideas_bank
 #: model:ir.model.fields,field_description:initiative_ideas_bank.field_initiative_ideas_bank_type__phase_permissions
 msgid "Phase Permissions"
-msgstr "صلاحيات المرحلة"
+msgstr "أذونات المرحلة"
+
+#. module: initiative_ideas_bank
+#: model:mail.template,subject:initiative_ideas_bank.email_template_idea_owner
+msgid "Phase change notification to the idea owner: {{ object.name or 'Untitled Idea' }}"
+msgstr "إشعار تغيير المرحلة لصاحب الفكرة: {{ object.name or 'فكرة بدون عنوان' }}"
+
+#. module: initiative_ideas_bank
+#: model:mail.template,subject:initiative_ideas_bank.email_template_idea_stage_change
+msgid "Update on Your Idea: {{ object.name }}"
+msgstr "تحديث بخصوص الفكره: {{ object.name }}"
+
 
 #. module: initiative_ideas_bank
 #: model:ir.actions.act_window,name:initiative_ideas_bank.action_initiative_ideas_bank_type
@@ -561,7 +606,7 @@ msgstr "يرجى توضيح سبب رفض هذه الفكرة..."
 #: code:addons/initiative_ideas_bank/wizard/refuse_reason_wizard.py:0
 #, python-format
 msgid "Please provide a refusal reason."
-msgstr ""
+msgstr "يرجى تقديم سبب الرفض."
 
 #. module: initiative_ideas_bank
 #: model:ir.model.fields,field_description:initiative_ideas_bank.field_initiative_ideas_bank_type__button_pre_state_name
@@ -609,7 +654,8 @@ msgstr "معالج سبب الرفض"
 #. module: initiative_ideas_bank
 #: model:ir.model.fields,field_description:initiative_ideas_bank.field_initiative_ideas_bank__message_has_sms_error
 msgid "SMS Delivery error"
-msgstr "خطأ في تسليم الرسالة النصية"
+msgstr "خطأ في تسليم الرسائل القصيرة"
+
 
 #. module: initiative_ideas_bank
 #. odoo-python
@@ -617,7 +663,7 @@ msgstr "خطأ في تسليم الرسالة النصية"
 #: code:addons/initiative_ideas_bank/wizard/comment_idea_wizard.py:0
 #, python-format
 msgid "Selected idea doesn't exist"
-msgstr ""
+msgstr "الفكرة المحددة غير موجودة"
 
 #. module: initiative_ideas_bank
 #: model:ir.model.fields,field_description:initiative_ideas_bank.field_initiative_ideas_bank_type__sequence
@@ -627,13 +673,13 @@ msgstr "التسلسل"
 #. module: initiative_ideas_bank
 #: model:ir.model.fields,field_description:initiative_ideas_bank.field_initiative_ideas_bank_type__show_the_refuse_button
 msgid "Show Refuse button"
-msgstr "إظهار زر الرفض"
+msgstr "عرض زر الرفض"
 
 #. module: initiative_ideas_bank
 #: model:ir.model.fields,field_description:initiative_ideas_bank.field_initiative_ideas_bank__show_the_edit_button
 #: model:ir.model.fields,field_description:initiative_ideas_bank.field_initiative_ideas_bank_type__show_the_edit_button
 msgid "Show the edit button"
-msgstr "إظهار زر التعديل"
+msgstr "عرض زر التعديل"
 
 #. module: initiative_ideas_bank
 #: model:ir.model.fields,field_description:initiative_ideas_bank.field_initiative_ideas_bank__approved_stage
@@ -649,7 +695,7 @@ msgstr "بداية"
 #. module: initiative_ideas_bank
 #: model:ir.model.fields,field_description:initiative_ideas_bank.field_initiative_ideas_bank_type__button_state_name
 msgid "Status Button Name"
-msgstr "إسم زر الحالة التالية"
+msgstr "اسم زر الحالة"
 
 #. module: initiative_ideas_bank
 #: model:ir.model.fields,field_description:initiative_ideas_bank.field_initiative_ideas_bank_type__name
@@ -674,18 +720,17 @@ msgstr "إرسال الفكرة"
 #. module: initiative_ideas_bank
 #: model_terms:ir.ui.view,arch_db:initiative_ideas_bank.initiative_ideas_bank_form
 msgid "Submit Your Idea"
-msgstr "أرسل فكرتك"
+msgstr "قدّم فكرتك"
 
 #. module: initiative_ideas_bank
 #: model_terms:ir.ui.view,arch_db:initiative_ideas_bank.template_thank_you
 msgid "Thank you for your idea submission!"
-msgstr "شكرًا على إرسال فكرتك!"
+msgstr "شكراً لتقديم فكرتك!"
 
 #. module: initiative_ideas_bank
-#: model:mail.template,subject:initiative_ideas_bank.email_template_idea_owner_stage_change
 #: model:mail.template,subject:initiative_ideas_bank.email_template_idea_stage_change
 msgid "Update on Your Idea: {{ object.name }}"
-msgstr "تحديث بخصوص فكرتك: {{ object.name }}"
+msgstr "تحديث حول فكرتك: {{ object.name }}"
 
 #. module: initiative_ideas_bank
 #: model:ir.model.fields,field_description:initiative_ideas_bank.field_initiative_ideas_bank__website_message_ids
@@ -695,73 +740,14 @@ msgstr "رسائل الموقع"
 #. module: initiative_ideas_bank
 #: model:ir.model.fields,help:initiative_ideas_bank.field_initiative_ideas_bank__website_message_ids
 msgid "Website communication history"
-msgstr "سجل التواصل من الموقع"
+msgstr "سجل التواصل عبر الموقع"
 
 #. module: initiative_ideas_bank
 #: model_terms:ir.ui.view,arch_db:initiative_ideas_bank.template_thank_you
-msgid ""
-"Your idea has been successfully submitted. We will review it and get back to"
-" you shortly."
-msgstr "تم إرسال فكرتك بنجاح. سنقوم بمراجعتها والرد عليك قريبًا."
-
+msgid "Your idea has been successfully submitted. We will review it and get back to you shortly."
+msgstr "تم تقديم فكرتك بنجاح. سنقوم بمراجعتها والرد عليك قريباً."
 
 #. module: initiative_ideas_bank
-#: model:mail.template,subject:initiative_ideas_bank.email_template_idea_stage_change
-msgid "Update on Your Idea: {{ object.name }}"
-msgstr "تحديث بخصوص فكرتك: {{ object.name }}"
-
-#. module: initiative_ideas_bank
-#: model:mail.template,subject:initiative_ideas_bank.email_template_idea_owner
-msgid "Update on Your Idea: {{ object.name or 'Untitled Idea' }}"
-msgstr "إشعار بتغيير المرحلة إلى صاحب الفكرة: {{ object.name or 'فكرة بدون عنوان' }}"
-
-#. module: initiative_ideas_bank
-#: model:mail.template,body_html:initiative_ideas_bank.email_template_idea_owner
-msgid ""
-"        <div style=\"font-family: Arial, sans-serif; line-height: 1.6;\">\n"
-"\n"
-"            <p>Dear <strong t-esc=\"object.idea_owner.name or 'Idea Owner'\"/>,</p>\n"
-"\n"
-"            <p>Your idea \"<strong t-esc=\"object.name or 'Untitled Idea'\"/>\" has been updated:</p>\n"
-"\n"
-"            <ul>\n"
-"                <li><strong>To:</strong> <span t-esc=\"new_stage_name or object.stage_id.name or 'Unknown'\"/></li>\n"
-"                <li><strong>Action taken:</strong> <span t-esc=\"action_taken or object.action_taken or 'None'\"/></li>\n"
-"            </ul>\n"
-"\n"
-"            <p>You can view your idea here:\n"
-"                <a t-att-href=\"object.get_base_url() + '/web#id=' + str(object.id) + '&amp;model=initiative.ideas.bank&amp;view_type=form'\"\n"
-"                   style=\"color: #007BFF; text-decoration: none;\">\n"
-"                    View Idea\n"
-"                </a>\n"
-"            </p>\n"
-"\n"
-"\n"
-"            <p>Thank you,<br/>\n"
-"            <strong t-esc=\"user.name or 'System'\"/></p>\n"
-"        </div>\n"
-"        "
-msgstr ""
-"        <div style=\"font-family: Arial, sans-serif; line-height: 1.6;\">\n"
-"\n"
-"            <p>عزيزي <strong t-esc=\"object.idea_owner.name or 'صاحب الفكرة'\"/>,</p>\n"
-"\n"
-"            <p>تم تحديث فكرتك \"<strong t-esc=\"object.name or 'فكرة بدون عنوان'\"/>\":</p>\n"
-"\n"
-"            <ul>\n"
-"                <li><strong>إلى:</strong> <span t-esc=\"new_stage_name or object.stage_id.name or 'غير معروف'\"/></li>\n"
-"                <li><strong>الإجراء المتخذ:</strong> <span t-esc=\"action_taken or object.action_taken or 'لا يوجد'\"/></li>\n"
-"            </ul>\n"
-"\n"
-"            <p>يمكنك عرض فكرتك من هنا:\n"
-"                <a t-att-href=\"object.get_base_url() + '/web#id=' + str(object.id) + '&amp;model=initiative.ideas.bank&amp;view_type=form'\"\n"
-"                   style=\"color: #007BFF; text-decoration: none;\">\n"
-"                    عرض الفكرة\n"
-"                </a>\n"
-"            </p>\n"
-"\n"
-"\n"
-"            <p>شكرًا لك،<br/>\n"
-"            <strong t-esc=\"user.name or 'النظام'\"/></p>\n"
-"        </div>\n"
-"        "
+#: model:ir.actions.server,name:initiative_ideas_bank.notify_idea_owner_stage_change_action
+msgid "أرسل بريداً إلكترونياً: Email Template Idea Owner "
+msgstr "إرسال بريد إلكتروني: قالب بريد صاحب الفكرة"
